@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brayan Edit | Editor de Video 4K & Postproducción</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#06070a',
+                            900: '#0b0d13',
+                            800: '#131722',
+                            700: '#1e2433',
+                        },
+                        neon: {
+                            cyan: '#06b6d4',
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-studio-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-studio-950 overflow-x-hidden">
+
+    <!-- Notificación Toast Flotante (Reemplazo elegante de alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-studio-800 border border-cyan-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-cyan-500/10 flex items-center gap-3 backdrop-blur-xl">
+            <div class="bg-cyan-500/20 text-cyan-400 p-1.5 rounded-xl">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <span id="toast-message" class="text-sm font-medium">Copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Navbar Fijo con Glassmorphism -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-studio-950/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Marca -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all">
+                        <div class="w-full h-full bg-studio-950 rounded-[10px] flex items-center justify-center">
+                            <i data-lucide="film" class="w-5 h-5 text-cyan-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
+                            BRAYAN<span class="text-cyan-400">EDIT</span>
+                        </span>
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400 font-semibold -mt-1">4K Post-Production</span>
+                    </div>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#especialidades" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Herramientas & 4K</a>
+                    <a href="#portafolio" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Portafolio</a>
+                    <a href="#contacto" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botón CTA Header -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5363278324?text=Hola%20Brayan,%20vengo%20de%20tu%20portafolio%20y%20me%20interesa%20cotizar%20una%20edici%C3%B3n%20de%20video." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-studio-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i>
+                        <span class="hidden sm:inline">Cotizar Edición</span>
+                        <span class="sm:hidden">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Luces Ambientales Cinematográficas -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-[128px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-10 -right-32 w-96 h-96 bg-purple-600/15 rounded-full blur-[128px] pointer-events-none animate-pulse-slow"></div>
+        
+        <!-- Patrón sutil de cuadrícula de línea de tiempo -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Badge Superior -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-studio-800/80 border border-white/10 backdrop-blur-md mb-8 shadow-xl">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-200">
+                    Disponible para proyectos • <span class="text-cyan-400">@brayanedit1221</span>
+                </span>
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-6">
+                Edición de Video en <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500">4K Ultra HD</span> que dispara tu retención.
+            </h1>
+
+            <!-- Subtítulo destacando DaVinci Resolve y Canva -->
+            <p class="text-base sm:text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
+                Transformo tu material crudo en contenido cinematográfico de alto impacto. Postproducción profesional con <strong class="text-white font-semibold">DaVinci Resolve</strong> y diseño de miniaturas de alto CTR con <strong class="text-white font-semibold">Canva</strong> para creadores que buscan destacar.
+            </p>
+
+            <!-- Botones de Acción Principales -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto sm:max-w-none">
+                <a href="#portafolio"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-white text-studio-950 font-bold text-base hover:bg-slate-200 transition-all shadow-xl shadow-white/10 transform hover:-translate-y-0.5">
+                    <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                    Ver Portafolio
+                </a>
+                <a href="https://wa.me/5363278324?text=Hola%20Brayan,%20quiero%20trabajar%20contigo%20en%20la%20edici%C3%B3n%20de%20mis%20videos." target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-studio-800/90 hover:bg-studio-700 text-white border border-cyan-500/30 hover:border-cyan-400 font-bold text-base transition-all shadow-xl shadow-cyan-500/10 transform hover:-translate-y-0.5">
+                    <i data-lucide="message-square" class="w-5 h-5 text-cyan-400"></i>
+                    Contactar por WhatsApp
+                </a>
+            </div>
+
+            <!-- Barra Visual de Línea de Tiempo (Decoración de Estudio) -->
+            <div class="mt-16 max-w-4xl mx-auto bg-studio-900/90 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-2xl">
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-3 font-mono">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span class="ml-2 text-slate-300 font-semibold">TIMELINE_MASTER_4K_60FPS.drp</span>
+                    </div>
+                    <span class="text-cyan-400 font-semibold">3840 × 2160 UHD</span>
+                </div>
+                <div class="grid grid-cols-12 gap-1.5 h-10">
+                    <div class="col-span-4 bg-gradient-to-r from-cyan-500/30 to-cyan-500/10 border border-cyan-500/40 rounded-lg flex items-center px-3 text-[11px] font-mono text-cyan-300 truncate">V1 • Color Grade 4K</div>
+                    <div class="col-span-5 bg-gradient-to-r from-purple-500/30 to-purple-500/10 border border-purple-500/40 rounded-lg flex items-center px-3 text-[11px] font-mono text-purple-300 truncate">V2 • VFX & Transiciones</div>
+                    <div class="col-span-3 bg-gradient-to-r from-pink-500/30 to-pink-500/10 border border-pink-500/40 rounded-lg flex items-center px-3 text-[11px] font-mono text-pink-300 truncate">A1 • SFX & Mix</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SECCIÓN DE HERRAMIENTAS Y ESPECIALIDADES -->
+    <section id="especialidades" class="py-20 lg:py-28 relative border-t border-white/5 bg-studio-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-bold text-xs uppercase tracking-[0.25em]">Flujo de Trabajo Profesional</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-3 mb-4 tracking-tight">
+                    Herramientas & Especialidades
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Combinando precisión técnica en postproducción con estrategia visual para maximizar tanto los clics como el tiempo de visualización.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Tarjeta 1: DaVinci Resolve -->
+                <div class="group relative bg-studio-900 border border-white/10 hover:border-cyan-500/50 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-6 text-cyan-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sliders" class="w-7 h-7"></i>
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 text-xs font-semibold mb-3">
+                        Postproducción Principal
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">DaVinci Resolve</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Edición profesional en 4K con ritmo y cortes dinámicos que mantienen al espectador enganchado. Incluye corrección de color cinematográfica, efectos visuales y mezcla limpia de audio y SFX.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 2: Canva -->
+                <div class="group relative bg-studio-900 border border-white/10 hover:border-purple-500/50 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    <div class="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mb-6 text-purple-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="image" class="w-7 h-7"></i>
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-purple-500/10 text-purple-300 text-xs font-semibold mb-3">
+                        Diseño de Miniaturas
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Canva Pro & CTR</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Diseño de miniaturas llamativas, con alto contraste, composición estratégica y tipografía impactante optimizadas específicamente para maximizar la tasa de clics (CTR) en YouTube.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3: Calidad 4K Ultra HD -->
+                <div class="group relative bg-studio-900 border border-white/10 hover:border-pink-500/50 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+                    <div class="absolute inset-0 bg-gradient-to-b from-pink-500/5 to-transparent rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center mb-6 text-pink-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-pink-500/10 text-pink-300 text-xs font-semibold mb-3">
+                        Máxima Definición
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Calidad 4K Ultra HD</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Exportación ultra nítida y fluida a 60fps para todo tipo de formatos digitales: videos principales de YouTube, gameplays intensos, podcasts narrativos, reacciones y AMVs dinámicos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PORTAFOLIO DE VIDEOS -->
+    <section id="portafolio" class="py-20 lg:py-28 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-cyan-400 font-bold text-xs uppercase tracking-[0.25em]">Trabajos Destacados</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-3 tracking-tight">
+                        Portafolio de Edición
+                    </h2>
+                </div>
+
+                <!-- Filtros Interactivos por Categoría -->
+                <div class="flex flex-wrap items-center gap-2" id="portfolio-filters">
+                    <button type="button" data-filter="all"
+                            class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-cyan-500 text-studio-950 shadow-lg shadow-cyan-500/25">
+                        Todos (4)
+                    </button>
+                    <button type="button" data-filter="gaming"
+                            class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-studio-800 text-slate-300 hover:bg-studio-700 border border-white/5">
+                        Gaming
+                    </button>
+                    <button type="button" data-filter="podcast-reaccion"
+                            class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-studio-800 text-slate-300 hover:bg-studio-700 border border-white/5">
+                        Podcast / Reacción
+                    </button>
+                    <button type="button" data-filter="amv"
+                            class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-studio-800 text-slate-300 hover:bg-studio-700 border border-white/5">
+                        AMV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Videos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="videos-grid">
+                
+                <!-- Video 1: Osmineeeee -->
+                <article class="video-card group bg-studio-900 border border-white/10 hover:border-cyan-500/40 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 flex flex-col" data-category="podcast-reaccion">
+                    <div class="relative w-full aspect-video bg-black">
+                        <iframe 
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/0X2YPzKuqOY" 
+                            title="la BRUJERIA en HAITI , el diablo sale de noche"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold">
+                                    Podcast / Storytelling
+                                </span>
+                                <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="tv" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    Canal: <strong class="text-slate-200">Osmineeeee</strong>
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-4">
+                                la BRUJERIA en HAITI , el diablo sale de noche
+                            </h3>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">Editado con DaVinci Resolve • 4K</span>
+                            <a href="https://youtu.be/0X2YPzKuqOY?is=qm2hDyaoD-To8jO3" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                Ver en YouTube
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Video 2: Yoryi -->
+                <article class="video-card group bg-studio-900 border border-white/10 hover:border-cyan-500/40 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 flex flex-col" data-category="gaming">
+                    <div class="relative w-full aspect-video bg-black">
+                        <iframe 
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/FDReaFkFf-o" 
+                            title="¿HASTA DÓNDE PUEDES LLEGAR EN GTA 6?"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
+                                    Gaming
+                                </span>
+                                <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="tv" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    Canal: <strong class="text-slate-200">Yoryi</strong>
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-4">
+                                ¿HASTA DÓNDE PUEDES LLEGAR EN GTA 6?
+                            </h3>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">Editado con DaVinci Resolve • 4K</span>
+                            <a href="https://youtu.be/FDReaFkFf-o?is=PgN_rHZ9AT7DDfsj" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                Ver en YouTube
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Video 3: Yoryiii -->
+                <article class="video-card group bg-studio-900 border border-white/10 hover:border-cyan-500/40 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 flex flex-col" data-category="podcast-reaccion">
+                    <div class="relative w-full aspect-video bg-black">
+                        <iframe 
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/vWUmtbx7Snc" 
+                            title="LA BOTELLITA EN CUBA // Capitulo 1: REACCION"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+                                    Entretenimiento / Reacción
+                                </span>
+                                <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="tv" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    Canal: <strong class="text-slate-200">Yoryiii</strong>
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-4">
+                                LA BOTELLITA EN CUBA // Capitulo 1: REACCION
+                            </h3>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">Editado con DaVinci Resolve • 4K</span>
+                            <a href="https://youtu.be/vWUmtbx7Snc?is=n9S0Hh2rfI_LduJ8" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                Ver en YouTube
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Video 4: DrKercs !! AMV -->
+                <article class="video-card group bg-studio-900 border border-white/10 hover:border-cyan-500/40 rounded-3xl overflow-hidden shadow-2xl transition-all duration-300 flex flex-col" data-category="amv">
+                    <div class="relative w-full aspect-video bg-black">
+                        <iframe 
+                            class="w-full h-full"
+                            src="https://www.youtube.com/embed/MeZgrB4_G3k" 
+                            title="Solo Leveling AMV Monarch King"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-lg bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-semibold">
+                                    AMV / Edición Dinámica
+                                </span>
+                                <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                                    <i data-lucide="tv" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    Canal: <strong class="text-slate-200">DrKercs !! AMV</strong>
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-4">
+                                Solo Leveling AMV Monarch King
+                            </h3>
+                        </div>
+                        <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-slate-400">Editado con DaVinci Resolve • 4K</span>
+                            <a href="https://youtu.be/MeZgrB4_G3k?si=2dYKqgKNMZ9j-F1b" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                Ver en YouTube
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN DE CONTACTO DIRECTO E INTERACTIVO -->
+    <section id="contacto" class="py-20 lg:py-28 relative border-t border-white/5 bg-studio-900/50">
+        <!-- Resplandor de fondo -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-72 bg-cyan-500/10 blur-[120px] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-bold text-xs uppercase tracking-[0.25em]">Hagamos Crecer tu Canal</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-3 mb-4 tracking-tight">
+                    Contacto Directo
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    ¿Listo para llevar tus videos al siguiente nivel en 4K? Contáctame directamente por tus redes favoritas o arma tu solicitud rápida aquí abajo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                <!-- Columna Izquierda: Tarjetas de Contacto Directo con Copiado -->
+                <div class="lg:col-span-5 space-y-5">
+                    
+                    <!-- WhatsApp Card -->
+                    <div class="bg-studio-900 border border-white/10 hover:border-emerald-500/40 rounded-2xl p-6 transition-all shadow-lg">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i data-lucide="phone" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">WhatsApp Directo</span>
+                                    <p class="text-lg font-bold text-white mt-0.5">+53 63278324</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('+53 63278324', 'Número de WhatsApp copiado')"
+                                    title="Copiar número"
+                                    class="p-2.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-300 hover:text-white border border-white/5 transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <a href="https://wa.me/5363278324" target="_blank" rel="noopener noreferrer"
+                           class="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-studio-950 font-bold text-sm transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4 fill-current"></i>
+                            Abrir Chat en WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Instagram Card -->
+                    <div class="bg-studio-900 border border-white/10 hover:border-pink-500/40 rounded-2xl p-6 transition-all shadow-lg">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-purple-600/20 border border-pink-500/30 flex items-center justify-center text-pink-400 shrink-0">
+                                    <i data-lucide="instagram" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-pink-400">Instagram Oficial</span>
+                                    <p class="text-lg font-bold text-white mt-0.5">@brayanedit1221</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('@brayanedit1221', 'Usuario de Instagram copiado')"
+                                    title="Copiar usuario"
+                                    class="p-2.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-300 hover:text-white border border-white/5 transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <a href="https://www.instagram.com/brayanedit1221?dmpr=dzM2NXdwenhyYmM4" target="_blank" rel="noopener noreferrer"
+                           class="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold text-sm transition-all">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            Visitar Perfil de Instagram
+                        </a>
+                    </div>
+
+                    <!-- Email Card -->
+                    <div class="bg-studio-900 border border-white/10 hover:border-cyan-500/40 rounded-2xl p-6 transition-all shadow-lg">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Correo Electrónico</span>
+                                    <p class="text-base sm:text-lg font-bold text-white mt-0.5 truncate">anybodyscary@gmail.com</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyToClipboard('anybodyscary@gmail.com', 'Correo electrónico copiado')"
+                                    title="Copiar correo"
+                                    class="p-2.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-300 hover:text-white border border-white/5 transition-colors shrink-0">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <a href="mailto:anybodyscary@gmail.com?subject=Cotizaci%C3%B3n%20Edici%C3%B3n%20de%20Video%204K"
+                           class="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-studio-800 hover:bg-studio-700 text-cyan-400 border border-cyan-500/30 font-bold text-sm transition-all">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Enviar Correo Directo
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Columna Derecha: Formulario Rápido Interactivo -->
+                <div class="lg:col-span-7 bg-studio-900 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">Cotizador Rápido de Proyecto</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">Personaliza tu pedido y envíalo en un clic a WhatsApp o Correo.</p>
+                        </div>
+                    </div>
+
+                    <form id="quick-contact-form" class="space-y-6">
+                        <!-- Nombre o Canal -->
+                        <div>
+                            <label for="client-name" class="block text-sm font-semibold text-slate-300 mb-2">Tu Nombre o Canal de YouTube</label>
+                            <input type="text" id="client-name" required placeholder="Ej. Alex Gaming / Mi Canal"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-studio-950 border border-white/10 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-white placeholder-slate-500 outline-none transition-all text-sm">
+                        </div>
+
+                        <!-- Selector Visual de Tipo de Proyecto -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2.5">¿Qué tipo de proyecto necesitas?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="project-type-grid">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="projectType" value="Video YouTube 4K" class="peer sr-only" checked>
+                                    <div class="p-3.5 rounded-xl bg-studio-950 border border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 text-slate-300 peer-checked:text-white text-sm font-medium flex items-center gap-2.5 transition-all">
+                                        <i data-lucide="video" class="w-4 h-4 text-cyan-400"></i>
+                                        <span>Video YouTube 4K</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="projectType" value="Gameplay Dinámico" class="peer sr-only">
+                                    <div class="p-3.5 rounded-xl bg-studio-950 border border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 text-slate-300 peer-checked:text-white text-sm font-medium flex items-center gap-2.5 transition-all">
+                                        <i data-lucide="gamepad-2" class="w-4 h-4 text-purple-400"></i>
+                                        <span>Gameplay</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="projectType" value="Podcast / Reacción" class="peer sr-only">
+                                    <div class="p-3.5 rounded-xl bg-studio-950 border border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 text-slate-300 peer-checked:text-white text-sm font-medium flex items-center gap-2.5 transition-all">
+                                        <i data-lucide="mic" class="w-4 h-4 text-amber-400"></i>
+                                        <span>Podcast / Reacción</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="projectType" value="AMV / Edición Dinámica" class="peer sr-only">
+                                    <div class="p-3.5 rounded-xl bg-studio-950 border border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 text-slate-300 peer-checked:text-white text-sm font-medium flex items-center gap-2.5 transition-all">
+                                        <i data-lucide="flame" class="w-4 h-4 text-pink-400"></i>
+                                        <span>AMV</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer sm:col-span-2">
+                                    <input type="radio" name="projectType" value="Miniatura Canva Alto CTR (o Pack Video + Miniatura)" class="peer sr-only">
+                                    <div class="p-3.5 rounded-xl bg-studio-950 border border-white/10 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 text-slate-300 peer-checked:text-white text-sm font-medium flex items-center gap-2.5 transition-all">
+                                        <i data-lucide="layout-template" class="w-4 h-4 text-emerald-400"></i>
+                                        <span>Miniatura Canva (o Pack Completo Video 4K + Miniatura)</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Detalles del Proyecto -->
+                        <div>
+                            <label for="project-details" class="block text-sm font-semibold text-slate-300 mb-2">Detalles de tu idea (Duración aproximada, estilo, referencias)</label>
+                            <textarea id="project-details" rows="3" required placeholder="Hola Brayan, tengo un video de unos 15 minutos y busco una edición dinámica en 4K con DaVinci Resolve..."
+                                      class="w-full px-4 py-3 rounded-xl bg-studio-950 border border-white/10 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 text-white placeholder-slate-500 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- Botones de Envío Directo -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                            <button type="button" onclick="sendProjectRequest('whatsapp')"
+                                    class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-studio-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5">
+                                <i data-lucide="message-circle" class="w-5 h-5 fill-current"></i>
+                                Enviar por WhatsApp
+                            </button>
+                            <button type="button" onclick="sendProjectRequest('email')"
+                                    class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-studio-800 hover:bg-studio-700 text-white border border-white/15 font-bold text-sm transition-all transform hover:-translate-y-0.5">
+                                <i data-lucide="mail" class="w-5 h-5 text-cyan-400"></i>
+                                Enviar por Correo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-studio-950 border-t border-white/5 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="film" class="w-5 h-5 text-cyan-400"></i>
+                <span class="font-bold text-white tracking-tight">BRAYAN<span class="text-cyan-400">EDIT</span></span>
+                <span class="text-slate-500 text-sm">• Edición 4K & Miniaturas</span>
+            </div>
+            <p class="text-slate-500 text-xs sm:text-sm text-center sm:text-right">
+                © 2026 Brayan Edit (@brayanedit1221). DaVinci Resolve & Canva Studio.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Sistema de Notificación Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Función compatible con iFrame para copiar al portapapeles
+        function copyToClipboard(text, successMessage) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage || 'Copiado al portapapeles');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Filtros Interactivos del Portafolio
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const videoCards = document.querySelectorAll('.video-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Actualizar estilos de botones activos
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-cyan-500', 'text-studio-950', 'shadow-lg', 'shadow-cyan-500/25');
+                    b.classList.add('bg-studio-800', 'text-slate-300', 'border', 'border-white/5');
+                });
+                btn.classList.add('active', 'bg-cyan-500', 'text-studio-950', 'shadow-lg', 'shadow-cyan-500/25');
+                btn.classList.remove('bg-studio-800', 'text-slate-300', 'border', 'border-white/5');
+
+                const selectedFilter = btn.getAttribute('data-filter');
+
+                videoCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                        card.style.display = 'flex';
+                        card.animate([
+                            { opacity: 0, transform: 'scale(0.97)' },
+                            { opacity: 1, transform: 'scale(1)' }
+                        ], { duration: 250, easing: 'ease-out' });
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Envío del Formulario Rápido a WhatsApp o Correo
+        function sendProjectRequest(platform) {
+            const nameInput = document.getElementById('client-name');
+            const detailsInput = document.getElementById('project-details');
+            const selectedProject = document.querySelector('input[name="projectType"]:checked').value;
+
+            const clientName = nameInput.value.trim() || 'un creador de contenido';
+            const details = detailsInput.value.trim();
+
+            if (!details) {
+                detailsInput.focus();
+                showToast('Por favor escribe brevemente los detalles de tu proyecto');
+                return;
+            }
+
+            const messageText = `Hola Brayan Edit (@brayanedit1221) 👋\n\nSoy *${clientName}* y me interesa cotizar un proyecto:\n🎬 *Tipo:* ${selectedProject}\n📝 *Detalles:* ${details}\n\nQuedo atento a tu respuesta.`;
+
+            if (platform === 'whatsapp') {
+                const encodedWhatsApp = encodeURIComponent(messageText);
+                window.open(`https://wa.me/5363278324?text=${encodedWhatsApp}`, '_blank', 'noopener,noreferrer');
+                showToast('Abriendo WhatsApp con tu mensaje...');
+            } else if (platform === 'email') {
+                const subject = encodeURIComponent(`Cotización ${selectedProject} - ${clientName}`);
+                const body = encodeURIComponent(messageText.replace(/\*/g, ''));
+                window.location.href = `mailto:anybodyscary@gmail.com?subject=${subject}&body=${body}`;
+                showToast('Abriendo tu cliente de correo...');
+            }
+        }
+    </script>
+</body>
+</html>
