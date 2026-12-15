@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brayan Edit — Editor de Video | Portafolio</title>
+<meta name="description" content="Portafolio de Brayan Edit, editor de video profesional desde Cuba. Edición de videos largos y cortos (Shorts, Reels, TikTok) con DaVinci Resolve y Adobe Premiere Pro. Diseño de miniaturas.">
+<style>
+  :root{
+    --bg:#0d0d1a;
+    --bg2:#14142b;
+    --card:#1b1b38;
+    --card2:#22224a;
+    --text:#f0f0fa;
+    --muted:#a8a8c8;
+    --pink:#ff2e88;
+    --violet:#8b5cf6;
+    --cyan:#22d3ee;
+    --lime:#a3e635;
+    --orange:#fb923c;
+    --grad:linear-gradient(90deg,#ff2e88,#8b5cf6 45%,#22d3ee);
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--pink);color:#fff;}
+
+  /* ---------- utilidades ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px);}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .tag{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    font-size:clamp(.72rem,2vw,.85rem);font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;border:1px solid rgba(255,255,255,.18);color:var(--muted);
+    background:rgba(255,255,255,.04);
+  }
+  section{padding:clamp(56px,9vw,96px) 0;position:relative;}
+  .sec-title{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:800;line-height:1.15;margin:14px 0 10px;}
+  .sec-sub{color:var(--muted);max-width:640px;font-size:clamp(.95rem,2.5vw,1.05rem);}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    min-height:92vh;display:flex;align-items:center;position:relative;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 20%,rgba(255,46,136,.22),transparent 60%),
+      radial-gradient(ellipse 55% 55% at 85% 30%,rgba(139,92,246,.22),transparent 60%),
+      radial-gradient(ellipse 50% 45% at 50% 100%,rgba(34,211,238,.14),transparent 60%),
+      var(--bg);
+    padding:90px 0 70px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,56px);align-items:center;}
+  .hero h1{
+    font-size:clamp(2.4rem,7.5vw,4.6rem);font-weight:900;line-height:1.05;
+    letter-spacing:-.02em;margin:18px 0 16px;
+  }
+  .hero p.lead{color:var(--muted);font-size:clamp(1rem,2.8vw,1.2rem);max-width:560px;margin-bottom:28px;}
+  .hero p.lead strong{color:var(--text);}
+  .btn-row{display:flex;flex-wrap:wrap;gap:14px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;
+    text-decoration:none;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 30px rgba(255,46,136,.35);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(139,92,246,.45);}
+  .btn-ghost{border:2px solid rgba(255,255,255,.25);color:var(--text);background:rgba(255,255,255,.03);}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--cyan);}
+
+  /* tarjetas flotantes hero */
+  .hero-cards{display:grid;gap:16px;}
+  .float-card{
+    background:linear-gradient(145deg,var(--card),var(--card2));
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:var(--radius);padding:20px 22px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .float-card .fc-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+  .fc-dot{width:12px;height:12px;border-radius:50%;}
+  .float-card h3{font-size:1rem;}
+  .float-card p{font-size:.88rem;color:var(--muted);}
+  .fc1{transform:rotate(-2deg);} .fc2{transform:rotate(1.5deg) translateY(6px);} .fc3{transform:rotate(-1deg);}
+
+  .marquee{
+    overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid rgba(255,255,255,.08);padding:14px 0;background:rgba(255,255,255,.02);
+  }
+  .marquee span{
+    display:inline-block;font-weight:800;font-size:clamp(.85rem,2.4vw,1.05rem);
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    animation:slide 26s linear infinite;
+  }
+  .marquee b{color:var(--pink);} .marquee i{color:var(--cyan);font-style:normal;}
+  @keyframes slide{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- habilidades ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:38px;}
+  .skill{
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+    padding:28px 24px;transition:transform .2s ease,border-color .2s ease;position:relative;overflow:hidden;
+  }
+  .skill::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad);
+    opacity:0;transition:opacity .2s;
+  }
+  .skill:hover{transform:translateY(-6px);border-color:rgba(255,46,136,.4);}
+  .skill:hover::before{opacity:1;}
+  .skill .ico{
+    width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;margin-bottom:16px;
+  }
+  .skill h3{font-size:1.12rem;margin-bottom:8px;}
+  .skill p{color:var(--muted);font-size:.93rem;}
+
+  /* ---------- servicios ---------- */
+  #servicios{background:var(--bg2);}
+  .serv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:38px;}
+  .serv{
+    border-radius:var(--radius);padding:32px 28px;position:relative;overflow:hidden;
+    background:var(--card);border:1px solid rgba(255,255,255,.08);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .serv .num{
+    font-size:3rem;font-weight:900;opacity:.16;position:absolute;top:8px;right:18px;line-height:1;
+  }
+  .serv h3{font-size:1.25rem;}
+  .serv ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+  .serv li{color:var(--muted);font-size:.93rem;display:flex;gap:10px;align-items:flex-start;}
+  .serv li::before{content:"✦";color:var(--cyan);flex-shrink:0;margin-top:1px;}
+  .serv .pill{
+    margin-top:auto;padding-top:14px;font-size:.85rem;font-weight:700;color:var(--lime);
+    border-top:1px dashed rgba(255,255,255,.14);
+  }
+  .serv.highlight{
+    background:linear-gradient(160deg,rgba(255,46,136,.16),rgba(139,92,246,.14) 55%,var(--card));
+    border-color:rgba(255,46,136,.35);
+  }
+
+  /* ---------- portafolio ---------- */
+  .vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:38px;}
+  .vid-card{
+    background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+    overflow:hidden;transition:transform .2s ease,border-color .2s ease;display:flex;flex-direction:column;
+  }
+  .vid-card:hover{transform:translateY(-6px);border-color:var(--violet);}
+  .vid-frame{position:relative;padding-top:56.25%;background:#000;}
+  .vid-frame iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;
+  }
+  .vid-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .vid-body h3{font-size:1.02rem;line-height:1.35;}
+  .vid-body p{color:var(--muted);font-size:.88rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;}
+  .chip{
+    font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;
+  }
+  .chip.amv{background:rgba(255,46,136,.16);color:var(--pink);}
+  .chip.long{background:rgba(139,92,246,.18);color:#b79bff;}
+  .chip.gaming{background:rgba(34,211,238,.15);color:var(--cyan);}
+  .watch{
+    display:inline-flex;align-items:center;gap:8px;color:#ff4d6d;font-weight:700;
+    text-decoration:none;font-size:.9rem;margin-top:6px;
+  }
+  .watch:hover{text-decoration:underline;}
+
+  /* ---------- miniaturas banner ---------- */
+  .thumb-banner{
+    margin-top:48px;border-radius:var(--radius);padding:clamp(28px,5vw,48px);
+    background:
+      radial-gradient(ellipse 70% 120% at 90% 10%,rgba(251,146,60,.25),transparent 60%),
+      radial-gradient(ellipse 60% 120% at 5% 90%,rgba(163,230,53,.14),transparent 60%),
+      linear-gradient(120deg,#241a3f,#1a2340);
+    border:1px solid rgba(251,146,60,.35);
+    display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;
+  }
+  .thumb-banner h3{font-size:clamp(1.3rem,4vw,1.9rem);margin-bottom:8px;}
+  .thumb-banner p{color:var(--muted);max-width:520px;font-size:.97rem;}
+  .thumb-emoji{font-size:clamp(2.6rem,7vw,4rem);}
+
+  /* ---------- contacto ---------- */
+  #contacto{
+    background:
+      radial-gradient(ellipse 55% 70% at 20% 20%,rgba(139,92,246,.2),transparent 60%),
+      radial-gradient(ellipse 55% 70% at 85% 85%,rgba(255,46,136,.16),transparent 60%),
+      var(--bg2);
+    text-align:center;
+  }
+  #contacto .sec-sub{margin:0 auto;}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto;}
+  .contact-card{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+    border-radius:var(--radius);padding:30px 22px;text-decoration:none;color:var(--text);
+    transition:transform .2s ease,border-color .2s ease,background .2s ease;display:block;
+  }
+  .contact-card:hover{transform:translateY(-6px);border-color:var(--pink);background:rgba(255,46,136,.07);}
+  .contact-card .ico{
+    width:60px;height:60px;margin:0 auto 14px;border-radius:16px;display:flex;
+    align-items:center;justify-content:center;font-size:1.7rem;
+  }
+  .contact-card h3{font-size:1.05rem;margin-bottom:4px;}
+  .contact-card p{color:var(--muted);font-size:.92rem;word-break:break-all;}
+  .cta-final{
+    margin-top:44px;display:inline-flex;align-items:center;gap:12px;
+    background:var(--grad);color:#fff;font-weight:800;font-size:clamp(1rem,3vw,1.2rem);
+    padding:18px 36px;border-radius:999px;text-decoration:none;
+    box-shadow:0 10px 36px rgba(255,46,136,.4);transition:transform .18s;
+  }
+  .cta-final:hover{transform:translateY(-3px) scale(1.02);}
+
+  footer{
+    padding:30px 0;text-align:center;color:var(--muted);font-size:.85rem;
+    border-top:1px solid rgba(255,255,255,.07);
+  }
+  footer b{color:var(--text);}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(13,13,26,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,32px);max-width:1080px;margin:0 auto;}
+  .logo{font-weight:900;font-size:1.15rem;text-decoration:none;color:var(--text);letter-spacing:.02em;}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .nav-links{display:flex;gap:26px;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600;transition:color .15s;}
+  .nav-links a:hover{color:var(--text);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-cards{grid-template-columns:1fr 1fr;}
+    .fc1,.fc2,.fc3{transform:none;}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none;}
+    .hero-cards{grid-template-columns:1fr;}
+    .hero{min-height:auto;padding-top:110px;}
+    .thumb-banner{flex-direction:column;text-align:center;}
+    .thumb-banner p{margin:0 auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#inicio">BRAYAN <span>EDIT</span> 🎬</a>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Trabajos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">🎬 Editor de video · Cuba 🇨🇺</span>
+      <h1>Hola, soy <span class="grad-text">Brayan Edit</span>.<br>Convierto tus ideas<br>en videos irresistibles.</h1>
+      <p class="lead">
+        Editor de video profesional especializado en <strong>videos largos para YouTube</strong> y
+        <strong>formatos cortos</strong> (Shorts, Reels y TikTok). Trabajo con
+        <strong>DaVinci Resolve</strong> y <strong>Adobe Premiere Pro</strong> para entregarte
+        contenido que retiene, engancha y hace crecer tu canal.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#portafolio">▶ Ver mi trabajo</a>
+        <a class="btn btn-ghost" href="#contacto">✉ Contáctame</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="float-card fc1">
+        <div class="fc-head"><span class="fc-dot" style="background:var(--pink)"></span><h3>Videos largos</h3></div>
+        <p>Edición completa para YouTube: ritmo, sonido, subtítulos y color.</p>
+      </div>
+      <div class="float-card fc2">
+        <div class="fc-head"><span class="fc-dot" style="background:var(--cyan)"></span><h3>Shorts · Reels · TikTok</h3></div>
+        <p>Formato vertical con gancho en los primeros 3 segundos.</p>
+      </div>
+      <div class="float-card fc3">
+        <div class="fc-head"><span class="fc-dot" style="background:var(--lime)"></span><h3>Miniaturas de alta calidad</h3></div>
+        <p>Diseños que hacen clic en tu video antes de leer el título.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <span>DaVinci Resolve <b>•</b> Adobe Premiere Pro <b>•</b> YouTube <i>•</i> Shorts <i>•</i> Reels <i>•</i> TikTok <b>•</b> Miniaturas <b>•</b> Color grading <i>•</i> Audio <b>•</b>&nbsp;DaVinci Resolve <b>•</b> Adobe Premiere Pro <b>•</b> YouTube <i>•</i> Shorts <i>•</i> Reels <i>•</i> TikTok <b>•</b> Miniaturas <b>•</b> Color grading <i>•</i> Audio <b>•</b>&nbsp;</span>
+</div>
+
+<!-- ============ HABILIDADES ============ -->
+<section id="habilidades">
+  <div class="wrap">
+    <span class="tag">⚡ Habilidades</span>
+    <h2 class="sec-title">Todo lo que tu <span class="grad-text">video necesita</span></h2>
+    <p class="sec-sub">Dominio de las dos herramientas de edición más potentes de la industria, combinadas con una mirada creativa para que cada proyecto destaque.</p>
+    <div class="skills-grid">
+      <div class="skill">
+        <div class="ico" style="background:rgba(255,46,136,.15);">🎞️</div>
+        <h3>DaVinci Resolve</h3>
+        <p>Edición profesional y color grading de nivel cinematográfico para dar a tus videos una imagen premium y consistente.</p>
+      </div>
+      <div class="skill">
+        <div class="ico" style="background:rgba(139,92,246,.18);">🟪</div>
+        <h3>Adobe Premiere Pro</h3>
+        <p>Flujo de trabajo ágil y eficiente en el estándar de la industria, ideal para entregas rápidas sin perder calidad.</p>
+      </div>
+      <div class="skill">
+        <div class="ico" style="background:rgba(34,211,238,.14);">📱</div>
+        <h3>Formatos cortos</h3>
+        <p>Shorts, Reels y TikTok optimizados: cortes dinámicos, efectos y ganchos que atrapan desde el primer segundo.</p>
+      </div>
+      <div class="skill">
+        <div class="ico" style="background:rgba(163,230,53,.14);">🎨</div>
+        <h3>Diseño de miniaturas</h3>
+        <p>Miniaturas de alta calidad, llamativas y pensadas para conseguir más clics y más vistas en tu canal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios">
+  <div class="wrap">
+    <span class="tag">🛠️ Servicios</span>
+    <h2 class="sec-title">¿Qué puedo hacer <span class="grad-text">por ti</span>?</h2>
+    <p class="sec-sub">Cada proyecto es único. Estos son los servicios que ofrezco para creadores de contenido, canales y marcas.</p>
+    <div class="serv-grid">
+      <div class="serv">
+        <span class="num">01</span>
+        <h3>📹 Edición de videos largos</h3>
+        <ul>
+          <li>Ideal para YouTube, vlogs, podcasts y gameplay</li>
+          <li>Cortes limpios, ritmo y estructura que retiene</li>
+          <li>Música, efectos de sonido y subtítulos</li>
+          <li>Color correction y color grading profesional</li>
+        </ul>
+        <div class="pill">💬 Precios por privado (PV)</div>
+      </div>
+      <div class="serv">
+        <span class="num">02</span>
+        <h3>⚡ Shorts, Reels y TikTok</h3>
+        <ul>
+          <li>Formato vertical 9:16 listo para publicar</li>
+          <li>Gancho poderoso en los primeros segundos</li>
+          <li>Zooms, transiciones y texto animado</li>
+          <li>Edición de clips largos a múltiples videos cortos</li>
+        </ul>
+        <div class="pill">💬 Precios por privado (PV)</div>
+      </div>
+      <div class="serv highlight">
+        <span class="num">03</span>
+        <h3>🖼️ Diseño de miniaturas</h3>
+        <ul>
+          <li>Miniaturas de alta calidad y alto CTR</li>
+          <li>Composición, recorte y tipografía impactante</li>
+          <li>Estilo personalizado según tu canal</li>
+          <li>Revisión hasta que quedes 100% satisfecho</li>
+        </ul>
+        <div class="pill">💬 Precios y muestras adicionales por privado (PV)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTAFOLIO ============ -->
+<section id="portafolio">
+  <div class="wrap">
+    <span class="tag">🎥 Muestras de trabajo</span>
+    <h2 class="sec-title">Trabajos que ya <span class="grad-text">están en YouTube</span></h2>
+    <p class="sec-sub">Una selección de proyectos editados por mí. Dale play para ver el resultado directamente aquí.</p>
+    <div class="vid-grid">
+      <article class="vid-card">
+        <div class="vid-frame">
+          <iframe src="https://www.youtube.com/embed/MeZgrB4_G3k" title="Solo Leveling AMV Monarch King" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="vid-body">
+          <h3>Solo Leveling AMV — “Monarch King”</h3>
+          <p>AMV con edición rítmica, transiciones dinámicas y sincronización musical para el canal DrKercs!! AMV.</p>
+          <div class="chips"><span class="chip amv">AMV</span><span class="chip long">Edición creativa</span></div>
+          <a class="watch" href="https://youtu.be/MeZgrB4_G3k" target="_blank" rel="noopener">↗ Ver en YouTube</a>
+        </div>
+      </article>
+      <article class="vid-card">
+        <div class="vid-frame">
+          <iframe src="https://www.youtube.com/embed/tevqGnYD9Ro" title="NANY LA KABRA ES BUENO ??" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="vid-body">
+          <h3>NANY LA KABRA ES BUENO ??</h3>
+          <p>Edición de video largo para el canal Yoryiii: ritmo, memes, momentos destacados y entretenimiento garantizado.</p>
+          <div class="chips"><span class="chip long">Video largo</span><span class="chip gaming">Entretenimiento</span></div>
+          <a class="watch" href="https://youtu.be/tevqGnYD9Ro" target="_blank" rel="noopener">↗ Ver en YouTube</a>
+        </div>
+      </article>
+      <article class="vid-card">
+        <div class="vid-frame">
+          <iframe src="https://www.youtube.com/embed/FPXSnLfk7ZM" title="Primera vez en AMONG US con completos desconocidos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="vid-body">
+          <h3>Primera vez en AMONG US con completos desconocidos</h3>
+          <p>Edición de gameplay para Yoel el prieto: highlight moments, efectos cómicos y narrativa fluida.</p>
+          <div class="chips"><span class="chip gaming">Gaming</span><span class="chip long">Video largo</span></div>
+          <a class="watch" href="https://youtu.be/FPXSnLfk7ZM" target="_blank" rel="noopener">↗ Ver en YouTube</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="thumb-banner">
+      <div>
+        <h3>🖼️ ¿Necesitas miniaturas que destaquen?</h3>
+        <p>También diseño <strong>miniaturas de alta calidad</strong> para tus videos. Precios y muestras adicionales por privado (PV) — escríbeme y te muestro lo que puedo hacer por tu canal.</p>
+      </div>
+      <div class="thumb-emoji">🎨</div>
+      <a class="btn btn-primary" href="#contacto">Pedir muestras</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto">
+  <div class="wrap">
+    <span class="tag">📬 Contacto</span>
+    <h2 class="sec-title">¿Hablamos de <span class="grad-text">tu proyecto</span>?</h2>
+    <p class="sec-sub">Cuéntame qué necesitas —un video largo, varios Shorts o el paquete completo con miniaturas— y te responderé lo antes posible con precios y muestras.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:ddrkercs@gmail.com">
+        <div class="ico" style="background:rgba(255,46,136,.15);">✉️</div>
+        <h3>Correo electrónico</h3>
+        <p>ddrkercs@gmail.com</p>
+      </a>
+      <a class="contact-card" href="https://www.instagram.com/brayanedit1221?dmpr=dzM2NXdwenhyYmM4" target="_blank" rel="noopener">
+        <div class="ico" style="background:rgba(139,92,246,.18);">📸</div>
+        <h3>Instagram</h3>
+        <p>@brayanedit1221</p>
+      </a>
+      <a class="contact-card" href="https://wa.me/5363278324" target="_blank" rel="noopener">
+        <div class="ico" style="background:rgba(34,211,238,.14);">💬</div>
+        <h3>WhatsApp</h3>
+        <p>+53 63278324</p>
+      </a>
+    </div>
+    <a class="cta-final" href="https://wa.me/5363278324" target="_blank" rel="noopener">💬 Escríbeme por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Brayan Edit</b> · Editor de video · DaVinci Resolve & Premiere Pro · Cuba 🇨🇺<br>
+    Videos largos · Shorts · Reels · TikTok · Miniaturas
+  </div>
+</footer>
+
+</body>
+</html>
